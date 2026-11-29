@@ -22,7 +22,7 @@ export async function getAllPosts() {
 		iterablePostFiles.map(async ([path, resolver]) => {
 			try {
 				const { metadata } = (await resolver()) as { metadata: PostMetadata }
-				const postPath = path.replace('./data/writing/', '/writing/').replace('.md', '')
+				const postPath = metadata.externalUrl ?? path.replace('./data/writing/', '/writing/').replace('.md', '')
 
 				return {
 					metadata: metadata,

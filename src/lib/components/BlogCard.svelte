@@ -4,6 +4,9 @@
 </script>
 
 <div class="card rounded-lg shadow-lg">
+	{#if post.metadata.cover}
+		<img src={post.metadata.cover} alt={post.metadata.title} class="w-full rounded-t-lg" />
+	{/if}
 	<div class="px-8 py-6 pt-6">
 		<h2 class="mb-0">{post.metadata.title}</h2>
 		<p class="font-bold mb-2">{post.metadata.time}</p>
