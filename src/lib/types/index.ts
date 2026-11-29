@@ -5,6 +5,7 @@ export type PostMetadata = {
     description: string,
     tags: { text: string, styling: string }[],
     cover?: string,
+    externalUrl?: string,
     displayOnIndex: boolean
 }
 export type PostAPIResponse = {

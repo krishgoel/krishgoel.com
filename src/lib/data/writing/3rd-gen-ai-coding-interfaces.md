@@ -5,6 +5,7 @@ time: November 2026
 description: We're barely reading code anymore, and the interfaces haven't caught up. Notes on my Orchestrator workflow, the gaps in Gen-2 tools, and a hypothetical Gen-3 interface called Caravan.
 tags: [{"text": "Artificial Intelligence", "styling": "tag-blue"}, {"text": "Developer Tools", "styling": "tag-green"}, {"text": "Future?", "styling": "tag-indigo"}]
 cover: /images/writing/gen3-ai-interfaces.jpg
+externalUrl: https://x.com/krshgl/status/2126879552840638684
 displayOnIndex: true
 ---
 
