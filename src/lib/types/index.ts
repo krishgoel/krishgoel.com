@@ -83,3 +83,16 @@ export type LatestPublicGitHubCommit = {
 	messageFirstLine: string
 	committedAtIso: string
 }
+
+export interface ListeningTrack {
+	name: string
+	artist: string
+	album: string
+	nowPlaying: boolean
+}
+
+export interface TopTrack {
+	name: string
+	artist: string
+	playCount: number
+}

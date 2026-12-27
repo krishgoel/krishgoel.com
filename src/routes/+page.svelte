@@ -175,21 +175,27 @@
 				<h2>Loading...</h2>
 				<p>Loading...</p>
 			{:then trackData}
-				{#if trackData.recenttracks?.track && trackData.recenttracks.track[0]?.hasOwnProperty('@attr')}
-					<div class="flex items-baseline">
-						<div class="music-animation mr-2 ml-1">
-							<span class="bg-zinc-900" />
-							<span class="bg-zinc-900" />
-							<span class="bg-zinc-900" />
+				{#if trackData}
+					{#if trackData.nowPlaying}
+						<div class="flex items-baseline">
+							<div class="music-animation mr-2 ml-1">
+								<span class="bg-zinc-900" />
+								<span class="bg-zinc-900" />
+								<span class="bg-zinc-900" />
+							</div>
+							<p class="mb-2">Currently listening to</p>
 						</div>
-						<p class="mb-2">Currently listening to</p>
-					</div>
-					<h2 class="mt-2">{trackData.recenttracks.track[0].name}</h2>
-					<p class="mb-4">from <strong>{trackData.recenttracks.track[0].album['#text']}</strong> by <strong>{trackData.recenttracks.track[0].artist['#text']}</strong></p>
+					{:else}
+						<p class="mb-2">Last listened to</p>
+					{/if}
+					<h2 class="mt-2">{trackData.name}</h2>
+					<p class="mb-4">
+						{#if trackData.album}from <strong>{trackData.album}</strong>{/if}
+						by <strong>{trackData.artist}</strong>
+					</p>
 				{:else}
 					<p class="mb-2">Last listened to</p>
-					<h2 class="mt-2">{trackData.recenttracks?.track ? trackData.recenttracks.track[0].name : 'No track available'}</h2>
-					<p class="mb-4">from <strong>{trackData.recenttracks?.track ? trackData.recenttracks.track[0].album['#text'] : 'Unknown'}</strong> by <strong>{trackData.recenttracks?.track ? trackData.recenttracks.track[0].artist['#text'] : 'Unknown'}</strong></p>
+					<h2 class="mt-2">No track available</h2>
 				{/if}
 			{:catch error}
 				<p class="mb-2">This section is supposed to display my recent listening habits</p>

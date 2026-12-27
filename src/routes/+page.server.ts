@@ -1,4 +1,5 @@
 import { env } from '$env/dynamic/private'
+import { getLatestTrack } from '$lib/server/listenbrainz'
 import type { PageServerLoad } from './$types'
 import type {
 	GitHubCommitListItem,
@@ -9,7 +10,6 @@ import type {
 	ResearchMetadata
 } from '$lib/types'
 
-const lastFmApiKey = env.LAST_FM_API_KEY ?? ''
 const githubUsername = 'KrishGoel'
 const githubToken = env.GITHUB_TOKEN ?? ''
 
@@ -123,10 +123,7 @@ export const load: PageServerLoad = async ({ fetch }) => {
 
 		const research = await fetchAPI<ResearchMetadata[]>('/api/research', [], fetch)
 
-		const trackData =
-			lastFmApiKey.length > 0
-				? await fetchAPI<any>(`https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=KrishSkywalker&api_key=${lastFmApiKey}&format=json&limit=1`, {}, fetch)
-				: {}
+		const track = await getLatestTrack(fetch)
 
 		const latestPublicGitHubCommit = await resolveLatestPublicGitHubCommit(fetch)
 
@@ -135,7 +132,7 @@ export const load: PageServerLoad = async ({ fetch }) => {
 			projects: projectsToDisplay,
 			speaking: speakingToDisplay,
 			research,
-			track: trackData,
+			track,
 			commit: latestPublicGitHubCommit
 		}
 	} catch (error) {
@@ -145,7 +142,7 @@ export const load: PageServerLoad = async ({ fetch }) => {
 			projects: [],
 			speaking: [],
 			research: [],
-			track: {},
+			track: null,
 			commit: null
 		}
 	}
