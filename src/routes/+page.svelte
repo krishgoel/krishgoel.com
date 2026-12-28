@@ -7,7 +7,6 @@
 	import BlogCard from '$lib/components/BlogCard.svelte'
 	import SpeakingCard from '$lib/components/SpeakingCard.svelte'
 	import ResearchCard from '$lib/components/ResearchCard.svelte'
-
 </script>
 
 <section class="web py-16">

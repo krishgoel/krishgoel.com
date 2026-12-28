@@ -84,11 +84,12 @@ export type LatestPublicGitHubCommit = {
 	committedAtIso: string
 }
 
-export interface ListeningTrack {
+export interface LatestTrack {
 	name: string
 	artist: string
 	album: string
 	nowPlaying: boolean
+	checkedAt: number
 }
 
 export interface TopTrack {

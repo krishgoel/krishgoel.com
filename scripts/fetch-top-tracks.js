@@ -1,7 +1,6 @@
 import fs from 'node:fs'
+import { getListens } from '../src/lib/server/listenbrainz.js'
 
-const { username } = JSON.parse(fs.readFileSync('src/lib/data/listenbrainz.json', 'utf8'))
-const listensUrl = `https://api.listenbrainz.org/1/user/${encodeURIComponent(username)}/listens`
 const pageSize = 1000
 const limit = 5
 
@@ -11,11 +10,7 @@ async function fetchListensSince(since) {
 	let before = Math.floor(Date.now() / 1000) + 1
 
 	for (;;) {
-		const response = await fetch(`${listensUrl}?max_ts=${before}&count=${pageSize}`)
-		if (!response.ok) {
-			throw new Error(`ListenBrainz API ${response.status}: ${await response.text()}`)
-		}
-		const page = (await response.json()).payload.listens
+		const page = await getListens(`listens?max_ts=${before}&count=${pageSize}`)
 		listens.push(...page.filter((listen) => listen.listened_at >= since))
 
 		const oldest = page.at(-1)?.listened_at
@@ -48,4 +43,4 @@ const weekAgo = Math.floor(Date.now() / 1000) - 7 * 24 * 60 * 60
 const tracks = rankTracks(await fetchListensSince(weekAgo))
 
 fs.writeFileSync('src/lib/data/toptracks.json', JSON.stringify({ tracks }, null, '\t') + '\n')
-console.log(`Saved ${tracks.length} top tracks for ${username}.`)
+console.log(`Saved ${tracks.length} top tracks.`)

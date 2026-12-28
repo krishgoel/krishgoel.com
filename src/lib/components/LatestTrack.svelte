@@ -1,63 +1,47 @@
 <script lang="ts">
 	import { onMount } from 'svelte'
-	import { getLatestTrack } from '$lib/listenbrainz'
-	import type { ListeningTrack } from '$lib/types'
+	import type { LatestTrack } from '$lib/types'
 
 	export let headingClass = ''
 	export let detailsClass = ''
 
-	const refreshMs = 30_000
+	let track: LatestTrack | null = null
+	let loading = true
 
-	// undefined until ListenBrainz first answers, which can take over 10s.
-	let track: ListeningTrack | null | undefined
+	// The answer can be from an earlier visit, so only trust "now playing" for a few minutes.
+	$: nowPlaying = track?.nowPlaying && Date.now() - track.checkedAt < 5 * 60_000
 
-	onMount(() => {
-		let timer: ReturnType<typeof setTimeout>
-		let stopped = false
-
-		async function refresh() {
-			if (!document.hidden) {
-				// A failed refresh keeps whatever is already on screen.
-				track = (await getLatestTrack(fetch)) ?? track ?? null
-			}
-			if (!stopped) {
-				timer = setTimeout(refresh, refreshMs)
-			}
-		}
-		refresh()
-
-		return () => {
-			stopped = true
-			clearTimeout(timer)
+	onMount(async () => {
+		try {
+			const response = await fetch('/api/latest-track')
+			if (response.ok) track = await response.json()
+		} finally {
+			loading = false
 		}
 	})
 </script>
 
-{#if track === undefined}
-	<p>Loading my listening habits...</p>
-	<h2 class={headingClass}>Loading...</h2>
-	<p class={detailsClass}>Loading...</p>
-{:else}
-	{#if track?.nowPlaying}
-		<div class="flex items-baseline">
-			<div class="music-animation mr-2 ml-1">
-				<span class="bg-zinc-900" />
-				<span class="bg-zinc-900" />
-				<span class="bg-zinc-900" />
-			</div>
-			<p class="mb-2">Currently listening to</p>
+{#if nowPlaying}
+	<div class="flex items-baseline">
+		<div class="music-animation mr-2 ml-1">
+			<span class="bg-zinc-900" />
+			<span class="bg-zinc-900" />
+			<span class="bg-zinc-900" />
 		</div>
-	{:else}
-		<p class="mb-2">Last listened to</p>
-	{/if}
-	<h2 class={headingClass}>{track?.name ?? 'No track available'}</h2>
-	{#if track}
-		<p class={detailsClass}>
-			{#if track.album}from <strong>{track.album}</strong>{/if}
-			by <strong>{track.artist}</strong>
-		</p>
-	{/if}
+		<p class="mb-2">Currently listening to</p>
+	</div>
+{:else}
+	<p class="mb-2">Last listened to</p>
 {/if}
+<h2 class={headingClass}>{track?.name ?? (loading ? 'Loading...' : 'No track available')}</h2>
+<p class={detailsClass}>
+	{#if track}
+		{#if track.album}from <strong>{track.album}</strong>{/if}
+		by <strong>{track.artist}</strong>
+	{:else}
+		&nbsp;
+	{/if}
+</p>
 
 <style>
 	.music-animation {
