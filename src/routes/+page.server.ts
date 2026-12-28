@@ -123,8 +123,6 @@ export const load: PageServerLoad = async ({ fetch }) => {
 
 		const research = await fetchAPI<ResearchMetadata[]>('/api/research', [], fetch)
 
-		const track = await getLatestTrack(fetch)
-
 		const latestPublicGitHubCommit = await resolveLatestPublicGitHubCommit(fetch)
 
 		return {
@@ -132,7 +130,7 @@ export const load: PageServerLoad = async ({ fetch }) => {
 			projects: projectsToDisplay,
 			speaking: speakingToDisplay,
 			research,
-			track,
+			track: getLatestTrack(fetch),
 			commit: latestPublicGitHubCommit
 		}
 	} catch (error) {

@@ -4,7 +4,7 @@ import type { TopTrack } from '$lib/types'
 
 export async function load({ fetch }) {
 	return {
-		track: await getLatestTrack(fetch),
+		track: getLatestTrack(fetch),
 		topTracks: toptracks.tracks as TopTrack[]
 	}
 }

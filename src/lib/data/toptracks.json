@@ -1,3 +1,29 @@
 {
-	"tracks": []
+	"tracks": [
+		{
+			"name": "Lights Burn (Sidhu tour version)",
+			"artist": "Fred again..",
+			"playCount": 23
+		},
+		{
+			"name": "Ni Main Jana Jogi De Naal",
+			"artist": "Nusrat Fateh Ali Khan",
+			"playCount": 10
+		},
+		{
+			"name": "Jungle",
+			"artist": "Fred again..",
+			"playCount": 10
+		},
+		{
+			"name": "Breathless Hanuman Chalisa",
+			"artist": "Shankar Mahadevan",
+			"playCount": 9
+		},
+		{
+			"name": "Bajrang Baan-Lofi",
+			"artist": "Rasraj Ji Maharaj",
+			"playCount": 7
+		}
+	]
 }
