@@ -171,7 +171,7 @@
 <section class="web py-16" id="contact">
 	<div class="width-lg grid md:grid-cols-2 gap-6 flex items-center">
 		<div class="card rounded-lg py-6 md:px-12 px-6">
-			<LatestTrack headingClass="mt-2" detailsClass="mb-4" />
+			<LatestTrack class="mb-4" />
 
 			<p>Here's what <a href="/listening" aria-label="Listening">I've been listening to lately</a></p>
 		</div>

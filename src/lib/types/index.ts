@@ -88,6 +88,8 @@ export interface LatestTrack {
 	name: string
 	artist: string
 	album: string
+	url: string
+	image: string
 	nowPlaying: boolean
 	checkedAt: number
 }
@@ -95,4 +97,6 @@ export interface LatestTrack {
 export interface TopTrack {
 	name: string
 	artist: string
+	url: string
+	image: string
 }

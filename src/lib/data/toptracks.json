@@ -1,24 +1,34 @@
 {
 	"tracks": [
 		{
-			"name": "Jogi",
-			"artist": "Zain Zohaib, Kabeer Khan, Nusrat Fateh Ali Khan"
+			"name": "Ni Main Jana Jogi De Naal",
+			"artist": "Nusrat Fateh Ali Khan",
+			"url": "https://open.spotify.com/track/3hQHDYXx1JLsG9E98udpMB",
+			"image": "https://i.scdn.co/image/ab67616d00001e02a35380f6caa1ef1e308853ec"
 		},
 		{
-			"name": "Ni Main Jana Jogi De Naal",
-			"artist": "Nusrat Fateh Ali Khan"
+			"name": "Jogi",
+			"artist": "Zain Zohaib, Kabeer Khan, Nusrat Fateh Ali Khan",
+			"url": "https://open.spotify.com/track/3LzuJ9dOteBzSugqSU0vZg",
+			"image": "https://i.scdn.co/image/ab67616d00001e028fccc4ca0c4eb3cd57e38563"
 		},
 		{
 			"name": "Lights Burn (Sidhu tour version)",
-			"artist": "Fred again.., Sidhu Moose Wala, Steel Banglez"
+			"artist": "Fred again.., Sidhu Moose Wala, Steel Banglez",
+			"url": "https://open.spotify.com/track/2C3HCPAXbuPo7j6c1GgKBu",
+			"image": "https://i.scdn.co/image/ab67616d00001e0270cc694798e5fd3c3d67bd46"
 		},
 		{
 			"name": "Alibaba",
-			"artist": "Tom Enzy"
+			"artist": "Tom Enzy",
+			"url": "https://open.spotify.com/track/72KMpxRTkDY6by94m6d2Gt",
+			"image": "https://i.scdn.co/image/ab67616d00001e02e28170e895b0775115a0fae2"
 		},
 		{
 			"name": "Teke Teke",
-			"artist": "HUGEL, Tom Enzy"
+			"artist": "HUGEL, Tom Enzy",
+			"url": "https://open.spotify.com/track/40MmSkfSJXyJu7cvaBG17t",
+			"image": "https://i.scdn.co/image/ab67616d00001e02b63038664c6536ab89af8de2"
 		}
 	]
 }

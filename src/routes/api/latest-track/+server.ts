@@ -19,6 +19,9 @@ export const GET = async ({ setHeaders }) => {
 		name: item.name,
 		artist: item.artists.map((artist: { name: string }) => artist.name).join(', '),
 		album: item.album?.name ?? '',
+		// Local files have neither a link nor a cover.
+		url: item.external_urls?.spotify ?? '',
+		image: (item.album?.images[1] ?? item.album?.images[0])?.url ?? '',
 		nowPlaying,
 		checkedAt: Date.now()
 	}
