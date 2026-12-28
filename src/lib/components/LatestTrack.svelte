@@ -2,8 +2,8 @@
 	import { onMount } from 'svelte'
 	import type { LatestTrack } from '$lib/types'
 
-	export let headingClass = ''
-	export let detailsClass = ''
+	let className = ''
+	export { className as class }
 
 	let track: LatestTrack | null = null
 	let loading = true
@@ -46,15 +46,35 @@
 {:else}
 	<p class="mb-2">Last listened to</p>
 {/if}
-<h2 class={headingClass}>{track?.name ?? (loading ? 'Loading...' : 'No track available')}</h2>
-<p class={detailsClass}>
-	{#if track}
-		{#if track.album}from <strong>{track.album}</strong>{/if}
-		by <strong>{track.artist}</strong>
+<!-- Cover above the text on phones, beside it from md up. -->
+<div class="flex flex-col items-start gap-4 md:flex-row md:items-center {className}">
+	{#if track?.image}
+		<a href={track.url} target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true" class="shrink-0">
+			<img src={track.image} alt="" width="48" height="48" class="w-24 h-24 md:w-12 md:h-12 rounded" />
+		</a>
 	{:else}
-		&nbsp;
+		<div class="shrink-0 w-24 h-24 md:w-12 md:h-12 rounded bg-zinc-900/10" />
 	{/if}
-</p>
+	<div class="min-w-0">
+		<h3 class="my-0">
+			{#if track?.url}
+				<a href={track.url} target="_blank" rel="noopener noreferrer">{track.name}</a>
+			{:else}
+				{track?.name ?? (loading ? 'Loading...' : 'No track available')}
+			{/if}
+		</h3>
+		<p class="mt-1 mb-0">
+			{#if track}
+				<span class="md:hidden"
+					>{#if track.album}from <strong>{track.album}</strong>{/if} by</span
+				>
+				<strong>{track.artist}</strong>
+			{:else}
+				&nbsp;
+			{/if}
+		</p>
+	</div>
+</div>
 
 <style>
 	.music-animation {
