@@ -95,5 +95,4 @@ export interface LatestTrack {
 export interface TopTrack {
 	name: string
 	artist: string
-	playCount: number
 }

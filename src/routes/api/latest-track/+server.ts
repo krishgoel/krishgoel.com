@@ -1,23 +1,26 @@
-import { getListens } from '$lib/server/listenbrainz'
+import { env } from '$env/dynamic/private'
+import { spotifyClient } from '$lib/server/spotify'
 import type { LatestTrack } from '$lib/types'
 import { json } from '@sveltejs/kit'
 import type { Config } from '@sveltejs/adapter-vercel'
 
-// Vercel answers from its cache and refreshes it in the background at most once a minute, so
-// visitors don't wait for ListenBrainz. If a refresh fails, the previous answer stays cached.
-export const config: Config = { isr: { expiration: 60 }, maxDuration: 60 }
+// Vercel answers from its cache and refreshes it in the background at most once a minute.
+// If a refresh fails, the previous answer stays cached.
+export const config: Config = { isr: { expiration: 60 } }
 
 export const GET = async () => {
-	const [playing] = await getListens('playing-now')
-	const [listen] = playing ? [playing] : await getListens('listens?count=1')
-	if (!listen) return json(null)
+	const get = await spotifyClient(env)
+	const current = await get('player/currently-playing')
+	// There's no item when nothing is playing, or when it's a podcast episode.
+	const nowPlaying = Boolean(current?.is_playing && current.item)
+	const item = nowPlaying ? current.item : (await get('player/recently-played?limit=1')).items[0]?.track
+	if (!item) return json(null)
 
-	const { track_name, artist_name, release_name } = listen.track_metadata
 	const track: LatestTrack = {
-		name: track_name,
-		artist: artist_name,
-		album: release_name ?? '',
-		nowPlaying: Boolean(playing),
+		name: item.name,
+		artist: item.artists.map((artist: { name: string }) => artist.name).join(', '),
+		album: item.album?.name ?? '',
+		nowPlaying,
 		checkedAt: Date.now()
 	}
 	return json(track)

@@ -1,46 +1,13 @@
 import fs from 'node:fs'
-import { getListens } from '../src/lib/server/listenbrainz.js'
+import { spotifyClient } from '../src/lib/server/spotify.js'
 
-const pageSize = 1000
-const limit = 5
-
-// ListenBrainz's own "week" stats are calendar weeks, so count the last 7 days from raw listens.
-async function fetchListensSince(since) {
-	const listens = []
-	let before = Math.floor(Date.now() / 1000) + 1
-
-	for (;;) {
-		const page = await getListens(`listens?max_ts=${before}&count=${pageSize}`)
-		listens.push(...page.filter((listen) => listen.listened_at >= since))
-
-		const oldest = page.at(-1)?.listened_at
-		if (page.length < pageSize || oldest < since) {
-			return listens
-		}
-		before = oldest
-	}
-}
-
-function rankTracks(listens) {
-	const plays = new Map()
-
-	// Listens arrive newest first, so ties rank the most recently played track higher.
-	for (const { track_metadata: track } of listens) {
-		const key = JSON.stringify([track.artist_name, track.track_name]).toLowerCase()
-		const entry = plays.get(key) ?? {
-			name: track.track_name,
-			artist: track.artist_name,
-			playCount: 0
-		}
-		entry.playCount += 1
-		plays.set(key, entry)
-	}
-
-	return [...plays.values()].sort((a, b) => b.playCount - a.playCount).slice(0, limit)
-}
-
-const weekAgo = Math.floor(Date.now() / 1000) - 7 * 24 * 60 * 60
-const tracks = rankTracks(await fetchListensSince(weekAgo))
+const get = await spotifyClient(process.env)
+// short_term is Spotify's shortest range: about the last 4 weeks.
+const { items } = await get('top/tracks?time_range=short_term&limit=5')
+const tracks = items.map((track) => ({
+	name: track.name,
+	artist: track.artists.map((artist) => artist.name).join(', ')
+}))
 
 fs.writeFileSync('src/lib/data/toptracks.json', JSON.stringify({ tracks }, null, '\t') + '\n')
 console.log(`Saved ${tracks.length} top tracks.`)
