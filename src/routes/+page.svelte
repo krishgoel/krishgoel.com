@@ -1,4 +1,5 @@
 <script lang="ts">
+	import LatestTrack from '$lib/components/LatestTrack.svelte'
 	import type { PageData } from './$types'
 	export let data: PageData
 
@@ -170,32 +171,7 @@
 <section class="web py-16" id="contact">
 	<div class="width-lg grid md:grid-cols-2 gap-6 flex items-center">
 		<div class="card rounded-lg py-6 md:px-12 px-6">
-			{#await data.track}
-				<p>Loading my listening habits...</p>
-				<h2>Loading...</h2>
-				<p>Loading...</p>
-			{:then trackData}
-				{#if trackData.recenttracks?.track && trackData.recenttracks.track[0]?.hasOwnProperty('@attr')}
-					<div class="flex items-baseline">
-						<div class="music-animation mr-2 ml-1">
-							<span class="bg-zinc-900" />
-							<span class="bg-zinc-900" />
-							<span class="bg-zinc-900" />
-						</div>
-						<p class="mb-2">Currently listening to</p>
-					</div>
-					<h2 class="mt-2">{trackData.recenttracks.track[0].name}</h2>
-					<p class="mb-4">from <strong>{trackData.recenttracks.track[0].album['#text']}</strong> by <strong>{trackData.recenttracks.track[0].artist['#text']}</strong></p>
-				{:else}
-					<p class="mb-2">Last listened to</p>
-					<h2 class="mt-2">{trackData.recenttracks?.track ? trackData.recenttracks.track[0].name : 'No track available'}</h2>
-					<p class="mb-4">from <strong>{trackData.recenttracks?.track ? trackData.recenttracks.track[0].album['#text'] : 'Unknown'}</strong> by <strong>{trackData.recenttracks?.track ? trackData.recenttracks.track[0].artist['#text'] : 'Unknown'}</strong></p>
-				{/if}
-			{:catch error}
-				<p class="mb-2">This section is supposed to display my recent listening habits</p>
-				<h2>But</h2>
-				<p class="mb-4">the API it relies on crashed. {error}</p>
-			{/await}
+			<LatestTrack headingClass="mt-2" detailsClass="mb-4" />
 
 			<p>Here's what <a href="/listening" aria-label="Listening">I've been listening to lately</a></p>
 		</div>
@@ -235,48 +211,3 @@
 		</div>
 	</div>
 </section>
-
-<style>
-	.music-animation {
-		position: relative;
-		display: flex;
-		justify-content: space-between;
-		width: 13px;
-		height: 13px;
-	}
-	.music-animation span {
-		width: 3px;
-		height: 100%;
-		border-radius: 3px;
-		transform-origin: bottom;
-		animation: playing 3s ease infinite alternate;
-	}
-	@keyframes playing {
-		10% {
-			transform: scaleY(0.3);
-		}
-
-		30% {
-			transform: scaleY(1);
-		}
-
-		60% {
-			transform: scaleY(0.5);
-		}
-
-		80% {
-			transform: scaleY(0.75);
-		}
-
-		100% {
-			transform: scaleY(0.6);
-		}
-	}
-	.music-animation span:nth-of-type(2) {
-		animation-delay: -2s;
-	}
-
-	.music-animation span:nth-of-type(3) {
-		animation-delay: -3.5s;
-	}
-</style>

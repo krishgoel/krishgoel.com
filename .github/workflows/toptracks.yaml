@@ -11,20 +11,19 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
 
       - name: Set up Node.js
-        uses: actions/setup-node@v2
+        uses: actions/setup-node@v4
         with:
-          node-version: 14
-
-      - name: Install dependencies
-        run: npm install axios fs path dotenv
+          node-version: 22
 
       - name: Fetch and save top tracks
         run: node scripts/fetch-top-tracks.js
         env:
-          LAST_FM_API_KEY: ${{ secrets.LAST_FM_API_KEY }}
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+          SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
 
       - name: Commit changes
         run: |
@@ -34,6 +33,6 @@ jobs:
           if git diff --staged --quiet; then
             echo "No top tracks changes to commit."
           else
-            git commit -m "Updated Toptracks from Last.FM"
+            git commit -m "Updated Toptracks from Spotify"
             git push
           fi

@@ -1,198 +1,24 @@
 {
-  "toptracks": {
-    "track": [
-      {
-        "streamable": {
-          "fulltrack": "0",
-          "#text": "0"
-        },
-        "mbid": "",
-        "name": "Jogi",
-        "image": [
-          {
-            "size": "small",
-            "#text": "https://lastfm-img.freetls.fastly.net/i/u/34s/2a96cbd8b46e442fc41c2b86b821562f.png"
-          },
-          {
-            "size": "medium",
-            "#text": "https://lastfm-img.freetls.fastly.net/i/u/64s/2a96cbd8b46e442fc41c2b86b821562f.png"
-          },
-          {
-            "size": "large",
-            "#text": "https://lastfm-img.freetls.fastly.net/i/u/174s/2a96cbd8b46e442fc41c2b86b821562f.png"
-          },
-          {
-            "size": "extralarge",
-            "#text": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png"
-          }
-        ],
-        "artist": {
-          "url": "https://www.last.fm/music/Zain+Zohaib",
-          "name": "Zain Zohaib",
-          "mbid": "2fd206d9-0b41-4f87-9324-a29cf1d69669"
-        },
-        "url": "https://www.last.fm/music/Zain+Zohaib/_/Jogi",
-        "duration": "193",
-        "@attr": {
-          "rank": "1"
-        },
-        "playcount": "12"
-      },
-      {
-        "streamable": {
-          "fulltrack": "0",
-          "#text": "0"
-        },
-        "mbid": "",
-        "name": "Bajrang Baan-Lofi",
-        "image": [
-          {
-            "size": "small",
-            "#text": "https://lastfm-img.freetls.fastly.net/i/u/34s/2a96cbd8b46e442fc41c2b86b821562f.png"
-          },
-          {
-            "size": "medium",
-            "#text": "https://lastfm-img.freetls.fastly.net/i/u/64s/2a96cbd8b46e442fc41c2b86b821562f.png"
-          },
-          {
-            "size": "large",
-            "#text": "https://lastfm-img.freetls.fastly.net/i/u/174s/2a96cbd8b46e442fc41c2b86b821562f.png"
-          },
-          {
-            "size": "extralarge",
-            "#text": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png"
-          }
-        ],
-        "artist": {
-          "url": "https://www.last.fm/music/Rasraj+Ji+Maharaj",
-          "name": "Rasraj Ji Maharaj",
-          "mbid": ""
-        },
-        "url": "https://www.last.fm/music/Rasraj+Ji+Maharaj/_/Bajrang+Baan-Lofi",
-        "duration": "217",
-        "@attr": {
-          "rank": "2"
-        },
-        "playcount": "8"
-      },
-      {
-        "streamable": {
-          "fulltrack": "0",
-          "#text": "0"
-        },
-        "mbid": "",
-        "name": "Ranjheya Ve",
-        "image": [
-          {
-            "size": "small",
-            "#text": "https://lastfm-img.freetls.fastly.net/i/u/34s/2a96cbd8b46e442fc41c2b86b821562f.png"
-          },
-          {
-            "size": "medium",
-            "#text": "https://lastfm-img.freetls.fastly.net/i/u/64s/2a96cbd8b46e442fc41c2b86b821562f.png"
-          },
-          {
-            "size": "large",
-            "#text": "https://lastfm-img.freetls.fastly.net/i/u/174s/2a96cbd8b46e442fc41c2b86b821562f.png"
-          },
-          {
-            "size": "extralarge",
-            "#text": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png"
-          }
-        ],
-        "artist": {
-          "url": "https://www.last.fm/music/Zain+Zohaib",
-          "name": "Zain Zohaib",
-          "mbid": "2fd206d9-0b41-4f87-9324-a29cf1d69669"
-        },
-        "url": "https://www.last.fm/music/Zain+Zohaib/_/Ranjheya+Ve",
-        "duration": "278",
-        "@attr": {
-          "rank": "3"
-        },
-        "playcount": "7"
-      },
-      {
-        "streamable": {
-          "fulltrack": "0",
-          "#text": "0"
-        },
-        "mbid": "",
-        "name": "Intoxicated",
-        "image": [
-          {
-            "size": "small",
-            "#text": "https://lastfm-img.freetls.fastly.net/i/u/34s/2a96cbd8b46e442fc41c2b86b821562f.png"
-          },
-          {
-            "size": "medium",
-            "#text": "https://lastfm-img.freetls.fastly.net/i/u/64s/2a96cbd8b46e442fc41c2b86b821562f.png"
-          },
-          {
-            "size": "large",
-            "#text": "https://lastfm-img.freetls.fastly.net/i/u/174s/2a96cbd8b46e442fc41c2b86b821562f.png"
-          },
-          {
-            "size": "extralarge",
-            "#text": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png"
-          }
-        ],
-        "artist": {
-          "url": "https://www.last.fm/music/Nusrat+Fateh+Ali+Khan",
-          "name": "Nusrat Fateh Ali Khan",
-          "mbid": "5968383c-11c1-4c5b-ada0-504a38cec8e7"
-        },
-        "url": "https://www.last.fm/music/Nusrat+Fateh+Ali+Khan/_/Intoxicated",
-        "duration": "454",
-        "@attr": {
-          "rank": "4"
-        },
-        "playcount": "5"
-      },
-      {
-        "streamable": {
-          "fulltrack": "0",
-          "#text": "0"
-        },
-        "mbid": "",
-        "name": "Do Pall",
-        "image": [
-          {
-            "size": "small",
-            "#text": "https://lastfm-img.freetls.fastly.net/i/u/34s/2a96cbd8b46e442fc41c2b86b821562f.png"
-          },
-          {
-            "size": "medium",
-            "#text": "https://lastfm-img.freetls.fastly.net/i/u/64s/2a96cbd8b46e442fc41c2b86b821562f.png"
-          },
-          {
-            "size": "large",
-            "#text": "https://lastfm-img.freetls.fastly.net/i/u/174s/2a96cbd8b46e442fc41c2b86b821562f.png"
-          },
-          {
-            "size": "extralarge",
-            "#text": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png"
-          }
-        ],
-        "artist": {
-          "url": "https://www.last.fm/music/Coachsahb",
-          "name": "Coachsahb",
-          "mbid": ""
-        },
-        "url": "https://www.last.fm/music/Coachsahb/_/Do+Pall",
-        "duration": "0",
-        "@attr": {
-          "rank": "5"
-        },
-        "playcount": "4"
-      }
-    ],
-    "@attr": {
-      "user": "KrishSkywalker",
-      "totalPages": "14",
-      "page": "1",
-      "total": "70",
-      "perPage": "5"
-    }
-  }
+	"tracks": [
+		{
+			"name": "Jogi",
+			"artist": "Zain Zohaib, Kabeer Khan, Nusrat Fateh Ali Khan"
+		},
+		{
+			"name": "Ni Main Jana Jogi De Naal",
+			"artist": "Nusrat Fateh Ali Khan"
+		},
+		{
+			"name": "Lights Burn (Sidhu tour version)",
+			"artist": "Fred again.., Sidhu Moose Wala, Steel Banglez"
+		},
+		{
+			"name": "Alibaba",
+			"artist": "Tom Enzy"
+		},
+		{
+			"name": "Teke Teke",
+			"artist": "HUGEL, Tom Enzy"
+		}
+	]
 }

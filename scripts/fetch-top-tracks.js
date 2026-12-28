@@ -1,45 +1,13 @@
-import fs from 'fs'
-import path from 'path'
-import axios from 'axios'
-import dotenv from 'dotenv'
+import fs from 'node:fs'
+import { spotifyClient } from '../src/lib/server/spotify.js'
 
-dotenv.config()
+const get = await spotifyClient(process.env)
+// short_term is Spotify's shortest range: about the last 4 weeks.
+const { items } = await get('top/tracks?time_range=short_term&limit=5')
+const tracks = items.map((track) => ({
+	name: track.name,
+	artist: track.artists.map((artist) => artist.name).join(', ')
+}))
 
-async function fetchTopTracks() {
-	const lastFmUrl = 'https://ws.audioscrobbler.com/2.0/'
-	const method = 'user.gettoptracks'
-	const period = '7day'
-	const user = 'KrishSkywalker'
-	const apiKey = process.env.LAST_FM_API_KEY
-	const format = 'json'
-	const limit = 5
-
-	const queryParams = new URLSearchParams({
-		method,
-		period,
-		user,
-		api_key: apiKey,
-		format,
-		limit
-	})
-
-	try {
-		const response = await axios.get(`${lastFmUrl}?${queryParams.toString()}`)
-		const topTracksData = response.data
-
-		const dataDirectory = 'src/lib/data'
-		if (!fs.existsSync(dataDirectory)) {
-			fs.mkdirSync(dataDirectory, { recursive: true })
-		}
-
-		const filePath = path.join(dataDirectory, 'toptracks.json')
-		fs.writeFileSync(filePath, JSON.stringify(topTracksData, null, 2))
-
-		console.log('Top tracks data fetched and saved successfully.')
-	} catch (error) {
-		console.error('An error occurred:', error)
-		process.exit(1)
-	}
-}
-
-fetchTopTracks()
+fs.writeFileSync('src/lib/data/toptracks.json', JSON.stringify({ tracks }, null, '\t') + '\n')
+console.log(`Saved ${tracks.length} top tracks.`)
