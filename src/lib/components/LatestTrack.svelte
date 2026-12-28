@@ -50,10 +50,10 @@
 <div class="flex flex-col items-start gap-4 md:flex-row md:items-center {className}">
 	{#if track?.image}
 		<a href={track.url} target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true" class="shrink-0">
-			<img src={track.image} alt="" width="64" height="64" class="w-32 h-32 md:w-16 md:h-16 rounded" />
+			<img src={track.image} alt="" width="48" height="48" class="w-24 h-24 md:w-12 md:h-12 rounded" />
 		</a>
 	{:else}
-		<div class="shrink-0 w-32 h-32 md:w-16 md:h-16 rounded bg-zinc-900/10" />
+		<div class="shrink-0 w-24 h-24 md:w-12 md:h-12 rounded bg-zinc-900/10" />
 	{/if}
 	<div class="min-w-0">
 		<h3 class="my-0">

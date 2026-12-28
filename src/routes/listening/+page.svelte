@@ -16,7 +16,7 @@
 		<div class="flex items-center gap-4 md:gap-6 py-4">
 			{#if track.image}
 				<a href={track.url} target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true" class="shrink-0">
-					<img src={track.image} alt="" width="64" height="64" loading="lazy" class="w-14 h-14 md:w-16 md:h-16 rounded" />
+					<img src={track.image} alt="" width="48" height="48" loading="lazy" class="w-10 h-10 md:w-12 md:h-12 rounded" />
 				</a>
 			{/if}
 			<div class="min-w-0">
