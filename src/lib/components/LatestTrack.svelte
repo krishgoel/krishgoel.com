@@ -11,12 +11,25 @@
 	// The answer can be from an earlier visit, so only trust "now playing" for a few minutes.
 	$: nowPlaying = track?.nowPlaying && Date.now() - track.checkedAt < 5 * 60_000
 
-	onMount(async () => {
-		try {
-			const response = await fetch('/api/latest-track')
-			if (response.ok) track = await response.json()
-		} finally {
+	onMount(() => {
+		// Asks this site's cached endpoint, so it's quick and doesn't reach Spotify each time.
+		async function refresh() {
+			if (document.hidden) return
+			try {
+				const response = await fetch('/api/latest-track')
+				if (response.ok) track = await response.json()
+			} catch {
+				// Keep what's on screen and try again next time.
+			}
 			loading = false
+		}
+
+		refresh()
+		const timer = setInterval(refresh, 30_000)
+		document.addEventListener('visibilitychange', refresh)
+		return () => {
+			clearInterval(timer)
+			document.removeEventListener('visibilitychange', refresh)
 		}
 	})
 </script>
