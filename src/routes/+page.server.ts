@@ -1,5 +1,4 @@
 import { env } from '$env/dynamic/private'
-import { getLatestTrack } from '$lib/server/listenbrainz'
 import type { PageServerLoad } from './$types'
 import type {
 	GitHubCommitListItem,
@@ -130,7 +129,6 @@ export const load: PageServerLoad = async ({ fetch }) => {
 			projects: projectsToDisplay,
 			speaking: speakingToDisplay,
 			research,
-			track: getLatestTrack(fetch),
 			commit: latestPublicGitHubCommit
 		}
 	} catch (error) {
@@ -140,7 +138,6 @@ export const load: PageServerLoad = async ({ fetch }) => {
 			projects: [],
 			speaking: [],
 			research: [],
-			track: null,
 			commit: null
 		}
 	}

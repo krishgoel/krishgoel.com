@@ -1,10 +1,8 @@
 import toptracks from '$lib/data/toptracks.json'
-import { getLatestTrack } from '$lib/server/listenbrainz'
 import type { TopTrack } from '$lib/types'
 
-export async function load({ fetch }) {
+export function load() {
 	return {
-		track: getLatestTrack(fetch),
 		topTracks: toptracks.tracks as TopTrack[]
 	}
 }

@@ -16,7 +16,7 @@ interface ListensResponse {
 }
 
 async function fetchFirstListen(path: string, fetchFn: typeof fetch) {
-	const response = await fetchFn(`${userUrl}/${path}`, { signal: AbortSignal.timeout(25_000) })
+	const response = await fetchFn(`${userUrl}/${path}`, { signal: AbortSignal.timeout(30_000) })
 	if (!response.ok) {
 		throw new Error(`ListenBrainz API ${response.status} for ${path}`)
 	}
@@ -26,8 +26,7 @@ async function fetchFirstListen(path: string, fetchFn: typeof fetch) {
 
 /**
  * The track playing right now, or else the most recent one. Null if there is neither.
- * ListenBrainz can take over 10s to answer, so return this promise from `load` without awaiting
- * it, which streams the result in after the page has rendered.
+ * Call this from the browser: connections to ListenBrainz from Vercel time out.
  */
 export async function getLatestTrack(fetchFn: typeof fetch): Promise<ListeningTrack | null> {
 	const [playing, latest] = await Promise.all(

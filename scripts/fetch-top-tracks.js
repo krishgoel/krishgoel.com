@@ -8,6 +8,7 @@ const limit = 5
 // ListenBrainz's own "week" stats are calendar weeks, so count the last 7 days from raw listens.
 async function fetchListensSince(since) {
 	const listens = []
+	let latest
 	let before = Math.floor(Date.now() / 1000) + 1
 
 	for (;;) {
@@ -16,11 +17,12 @@ async function fetchListensSince(since) {
 			throw new Error(`ListenBrainz API ${response.status}: ${await response.text()}`)
 		}
 		const page = (await response.json()).payload.listens
+		latest ??= page[0]
 		listens.push(...page.filter((listen) => listen.listened_at >= since))
 
 		const oldest = page.at(-1)?.listened_at
 		if (page.length < pageSize || oldest < since) {
-			return listens
+			return { latest, listens }
 		}
 		before = oldest
 	}
@@ -45,7 +47,15 @@ function rankTracks(listens) {
 }
 
 const weekAgo = Math.floor(Date.now() / 1000) - 7 * 24 * 60 * 60
-const tracks = rankTracks(await fetchListensSince(weekAgo))
+const { latest, listens } = await fetchListensSince(weekAgo)
+const tracks = rankTracks(listens)
+const lastTrack = latest
+	? {
+			name: latest.track_metadata.track_name,
+			artist: latest.track_metadata.artist_name,
+			album: latest.track_metadata.release_name ?? ''
+		}
+	: null
 
-fs.writeFileSync('src/lib/data/toptracks.json', JSON.stringify({ tracks }, null, '\t') + '\n')
+fs.writeFileSync('src/lib/data/toptracks.json', JSON.stringify({ lastTrack, tracks }, null, '\t') + '\n')
 console.log(`Saved ${tracks.length} top tracks for ${username}.`)
